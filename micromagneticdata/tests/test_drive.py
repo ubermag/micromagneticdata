@@ -192,13 +192,13 @@ def test_valid(drive):
         m0_field.mesh.point2index(m0_field.mesh.region.pmax),
     ]
     expected_validity = [False, True, False]
-    for point, expected in zip(test_points, expected_validity):
+    for point, expected in zip(test_points, expected_validity, strict=True):
         actual_valid = m0_field.valid[point]
         assert actual_valid == expected
 
     drive = data[0]
     for d in drive:
-        for point, expected in zip(test_points, expected_validity):
+        for point, expected in zip(test_points, expected_validity, strict=True):
             actual_valid = d.valid[point]
             assert actual_valid == expected
 

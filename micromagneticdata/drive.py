@@ -3,12 +3,7 @@ import copy
 import json
 import numbers
 import pathlib
-import sys
-
-if sys.version_info < (3, 10):
-    import importlib_metadata as metadata
-else:
-    from importlib import metadata
+from importlib import metadata
 
 import discretisedfield as df
 import ipywidgets
