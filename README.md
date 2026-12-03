@@ -12,11 +12,11 @@
 | Description | Badge |
 | --- | --- |
 | Tests | [![tests](https://github.com/ubermag/micromagneticdata/actions/workflows/test.yml/badge.svg)](https://github.com/ubermag/micromagneticdata/actions/workflows/test.yml) |
-| Linting | [![pre-commit.ci status](https://results.pre-commit.ci/badge/github/ubermag/micromagneticdata/master.svg)](https://results.pre-commit.ci/latest/github/ubermag/micromagneticdata/master) |
+| Linting | [![pre-commit.ci status](https://results.pre-commit.ci/badge/github/ubermag/micromagneticdata/main.svg)](https://results.pre-commit.ci/latest/github/ubermag/micromagneticdata/main) |
 |         | [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black) |
 | Releases | [![PyPI version](https://badge.fury.io/py/micromagneticdata.svg)](https://badge.fury.io/py/micromagneticdata) |
 |          | [![Anaconda-Server Badge](https://anaconda.org/conda-forge/micromagneticdata/badges/version.svg)](https://anaconda.org/conda-forge/micromagneticdata) |
-| Coverage | [![codecov](https://codecov.io/gh/ubermag/micromagneticdata/branch/master/graph/badge.svg?token=hcK4fofmrL)](https://codecov.io/gh/ubermag/micromagneticdata) |
+| Coverage | [![codecov](https://codecov.io/gh/ubermag/micromagneticdata/branch/main/graph/badge.svg?token=hcK4fofmrL)](https://codecov.io/gh/ubermag/micromagneticdata) |
 | Documentation | [![Documentation](https://img.shields.io/badge/Docs-ubermag.github.io-blue)](https://ubermag.github.io/documentation/micromagneticdata.html) |
 | YouTube | [![YouTube](https://img.shields.io/badge/YouTube-ubermag-blue)](https://www.youtube.com/channel/UC7MSqVQSMFV42R1jAYmKGLg) |
 | Binder | [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/ubermag/micromagneticdata/latest?urlpath=lab/tree/docs) |
@@ -32,7 +32,7 @@
 - The analysis of computational magnetism data.
 
 
-It is available on Windows, MacOS, and Linux. It requires Python 3.8+.
+It is available on Windows, MacOS, and Linux. It requires Python 3.11+.
 
 ## Documentation
 
