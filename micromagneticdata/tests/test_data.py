@@ -1,7 +1,9 @@
 import importlib.metadata
+import json
 import textwrap
 
 import ipywidgets
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -73,6 +75,33 @@ def test_info_missing_corrupt(monkeypatch, tmp_path):
     data = mdata.Data(name="system", dirname=str(tmp_path))
     info = data.info
     assert info["info.json"].to_list() == ["missing", "corrupt", "available"]
+
+
+def test_info_mismatched_columns(monkeypatch, tmp_path):
+    monkeypatch.setattr(importlib.metadata, "entry_points", mock_entry_points)
+
+    infos = [
+        {"drive_number": 0, "adapter": "discretisedfield_field_sample"},
+        {
+            "drive_number": 1,
+            "adapter": "discretisedfield_field_sample",
+            "t": 2e-10,
+            "n": 200,
+        },
+    ]
+    for i, drive_info in enumerate(infos):
+        (tmp_path / "system" / f"drive-{i}").mkdir(parents=True)
+        (tmp_path / "system" / f"drive-{i}" / "info.json").write_text(
+            json.dumps(drive_info)
+        )
+
+    info = mdata.Data(name="system", dirname=str(tmp_path)).info
+    assert list(info.columns) == ["drive_number", "adapter", "info.json", "t", "n"]
+    assert info["t"].dtype == "float64"
+    np.testing.assert_array_equal(info["t"].to_numpy(), [np.nan, 2.0e-10])
+    # missing data converts n from int to float because of the NaN
+    assert info["n"].dtype == "float64"
+    np.testing.assert_array_equal(info["n"].to_numpy(), [np.nan, 200.0])
 
 
 def test_n(data):

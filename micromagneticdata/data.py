@@ -146,10 +146,6 @@ class Data:
             except json.JSONDecodeError:
                 print(f"Warning: Corrupt info.json for drive-{i}")
                 records.append({"drive_number": i, "info.json": "corrupt"})
-        all_columns = set(col for record in records for col in record)
-        for record in records:
-            for col in all_columns:
-                record.setdefault(col, pd.NA)
 
         return pd.DataFrame.from_records(records)
 
